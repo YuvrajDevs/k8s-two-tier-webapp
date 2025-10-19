@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: debugger-pod
+spec:
+  containers:
+  - name: debugger
+    # We are now using the 'alpine' image, which includes the 'apk' package manager
+    image: alpine:latest
+    command: ["/bin/sh", "-c", "sleep 3600"]

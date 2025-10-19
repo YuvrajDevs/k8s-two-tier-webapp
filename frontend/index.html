@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Two-Tier App</title>
+    <style>
+        body { font-family: sans-serif; background-color: #1e1e1e; color: #d4d4d4; text-align: center; padding-top: 50px; }
+        h1 { color: #569cd6; }
+        #message { margin-top: 20px; font-size: 1.2em; border: 1px solid #555; padding: 20px; display: inline-block; }
+    </style>
+</head>
+<body>
+    <h1>Frontend is Live!</h1>
+    <p>Fetching data from the backend...</p>
+    <div id="message">Loading...</div>
+    <script>
+        // This URL would get replaced by ConfigMap in Kubernetes
+        const apiUrl = '';
+
+        fetch(apiUrl + '/api/data')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('message').innerText = data.message;
+            })
+            .catch(error => {
+                document.getElementById('message').innerText = 'Error: Could not connect to backend.';
+                console.error('Error fetching data:', error);
+            });
+    </script>
+</body>
+</html>
